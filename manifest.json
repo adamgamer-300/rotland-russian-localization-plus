@@ -5,7 +5,7 @@
   "steam_app_id": 5534180,
   "steam_build_id": 27173672,
   "reference_original_sha256": "b15d735ff9cab84c97732aeb0e8fc90529821af44384c5d77819bf0c73700014",
-  "reference_alternative_sha256": "2734ca07a670c62d79274f8e91572ef3c93d6cef673ef91c4357ff4e40b44773",
+  "reference_alternative_sha256": "96c5dbdbbea512d05e6856dcbbfa4ba5b4a0bdda9e3495d942fcfb0499ad749f",
   "profiles": {
     "alternative": [
       {
@@ -21,7 +21,7 @@
       {
         "path": "data/core/languages/ru.po",
         "file": "1ef5f3bcf245871894e9.json",
-        "sha256": "f0a36b6b66744d41f832b234203894c3cd9417f8e09999fc2e2dfcc362f9ec8b"
+        "sha256": "b216b3f10f8dcf084dcd1f3306199af2ad6373d86addb2568681fe261eecf87a"
       },
       {
         "path": "input/input_setup.gd",
@@ -348,12 +348,13 @@
       {
         "path": "content/mod_boot.gd",
         "file": "fad8564fc1f7e7e30b93.json",
-        "sha256": "882aff28cd7c84a14d3c5b4642053bb685c6ad8e3d9826d029a3fead0bd37c6b"
+        "sha256": "19b175eaaa7787f474a1f5ad43db60558dc1ed710c38dad8caf8826ea7afc3e1"
       }
     ]
   },
   "previous_alternative_sha256": [
     "0dff8bde12365061516d4513ada43b1e0b9ad1c48a1dd44245c8a5ea236f4cd2",
+    "2734ca07a670c62d79274f8e91572ef3c93d6cef673ef91c4357ff4e40b44773",
     "30f2bf6deb3f17d415fac15fe0552cf433376cf9e5728c629d01906ff548514d"
   ]
 }
