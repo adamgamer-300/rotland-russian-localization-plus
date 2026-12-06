@@ -7294,7 +7294,7 @@ ru:few	медный провод		медных провода
 ru:many	медный провод		медных проводов	
 ru:forms	медный провод		verified	
 	The %s has no magazine tube to extend.		У оружия «%s» нет трубчатого магазина для установки удлинителя.	
-chargen:points	BACK		ОЧКИ	
+chargen:points	BACK		ДАЁТ	
 sentence	You see %s, %s.		Вы видите %s, %s.	
 label	You see %s, %s.		В поле зрения: %s; %s.	
 limb:injury	%s %s snaps.		%s — %s: перелом.	
@@ -7500,3 +7500,4 @@ label	The %s grabs your %s!		%s хватает вас. Место захвата
 	your %s needs %s		Для инструмента «%s» требуется: %s	
 	Patching the %s		Ремонт: %s	
 	You leave it unfinished.		Работа осталась незаконченной.	
+chargen:points	PTS		ОТНИМАЕТ	

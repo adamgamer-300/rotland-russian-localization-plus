@@ -5,7 +5,7 @@
   "steam_app_id": 5534180,
   "steam_build_id": 27173672,
   "reference_original_sha256": "b15d735ff9cab84c97732aeb0e8fc90529821af44384c5d77819bf0c73700014",
-  "reference_alternative_sha256": "0dff8bde12365061516d4513ada43b1e0b9ad1c48a1dd44245c8a5ea236f4cd2",
+  "reference_alternative_sha256": "30f2bf6deb3f17d415fac15fe0552cf433376cf9e5728c629d01906ff548514d",
   "profiles": {
     "alternative": [
       {
@@ -21,7 +21,7 @@
       {
         "path": "data/core/languages/ru.po",
         "file": "1ef5f3bcf245871894e9.json",
-        "sha256": "a9ad532d3393b0f97f1ca866bfa72fb457611f6c87f4167825e695c93d4d895a"
+        "sha256": "33cdceab9d9d1a2b365cf39fa7dfac3f93479e839baefe04077437718095bd42"
       },
       {
         "path": "input/input_setup.gd",
@@ -166,7 +166,7 @@
       {
         "path": "ui/character_screen.gd",
         "file": "97b8d9b25a0f6691565e.json",
-        "sha256": "a3c7ad0121ffb98ec7e2b17b6f31190558f9664927b4014ad3990f28ef185f80"
+        "sha256": "5a762ce0a9b9159aa27238cfd938ac18700550ba37c80b213693c875f38b1be8"
       },
       {
         "path": "ui/crafting_screen.gd",
@@ -348,7 +348,7 @@
       {
         "path": "content/mod_boot.gd",
         "file": "fad8564fc1f7e7e30b93.json",
-        "sha256": "9ee389aa868470567db453eaa3e554ad3035b05679c7b5704516540138b81883"
+        "sha256": "143ecadffed9f59b59b1f3b81dee07a42c8f4d2fc08f7279933e190192ed05df"
       }
     ]
   }
