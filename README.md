@@ -15,7 +15,7 @@
 
 Для Windows и Linux (Steam + Proton). Нужны **Rotland Playtest** и **Python 3.10 или новее**.
 
-1. Откройте [последний релиз](https://github.com/adamgamer-300/rotland-russian-localization-plus/releases/latest), скачайте архив `rotland-ru-v0.1.0.zip` из раздела **Assets** и распакуйте его.
+1. Откройте [последний релиз](https://github.com/adamgamer-300/rotland-russian-localization-plus/releases/latest), скачайте архив `rotland-ru-v0.1.1.zip` из раздела **Assets** и распакуйте его.
 2. Закройте игру.
 3. На Windows запустите `Install-Windows.bat`. На Linux откройте терминал в распакованной папке и выполните:
 

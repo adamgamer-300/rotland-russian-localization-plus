@@ -27,12 +27,19 @@ def assets(path):
 def export(original, selector, alternative, output, version, game_version, build):
     base = assets(original)
     output.mkdir(parents=True, exist_ok=True)
+    previous_manifest = output/'manifest.json'
+    previous = json.loads(previous_manifest.read_text(encoding='utf-8')) if previous_manifest.exists() else {}
     folder = output/'patches'
     folder.mkdir(exist_ok=True)
     manifest = dict(name='Русский перевод Rotland', version=version, game_version=game_version,
                     steam_app_id=5534180, steam_build_id=build,
                     reference_original_sha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                     reference_alternative_sha256=hashlib.sha256(alternative.read_bytes()).hexdigest(), profiles={})
+    recognized = set(previous.get('previous_alternative_sha256', []))
+    if previous.get('reference_alternative_sha256'):
+        recognized.add(previous['reference_alternative_sha256'])
+    recognized.discard(manifest['reference_alternative_sha256'])
+    manifest['previous_alternative_sha256'] = sorted(recognized)
     for profile, file in [('alternative', alternative), ('selector', selector)]:
         records = []
         for name, new in assets(file).items():

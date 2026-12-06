@@ -79,6 +79,50 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in self.game.iterdir()), ['Rotland.pck'])
         self.assertEqual((self.game/'Rotland.pck').read_bytes(), self.original)
 
+    def test_steam_verification_then_reinstall(self):
+        install.install(self.game)
+        (self.game/'Rotland.pck').write_bytes(self.original)
+        install.install(self.game)
+        install.install(self.game, restore=True)
+        self.assertEqual((self.game/'Rotland.pck').read_bytes(), self.original)
+
+    def test_orphan_current_pack_is_adopted(self):
+        install.install(self.game)
+        alternative = (self.game/install.ALT).read_bytes()
+        (self.game/'Rotland.pck').write_bytes(self.original)
+        (self.game/install.STATE).unlink()
+        install.install(self.game, verify=True)
+        self.assertFalse((self.game/install.STATE).exists())
+        self.assertEqual((self.game/'Rotland.pck').read_bytes(), self.original)
+        install.install(self.game)
+        self.assertEqual((self.game/install.ALT).read_bytes(), alternative)
+        self.assertTrue((self.game/install.STATE).exists())
+        install.install(self.game, restore=True)
+        self.assertEqual((self.game/'Rotland.pck').read_bytes(), self.original)
+
+    def test_known_previous_pack_is_preserved_and_upgraded(self):
+        previous = b'known earlier translation'
+        (self.game/install.ALT).write_bytes(previous)
+        manifest_path = self.release/'manifest.json'
+        manifest = json.loads(manifest_path.read_text())
+        digest = hashlib.sha256(previous).hexdigest()
+        manifest['previous_alternative_sha256'] = [digest]
+        manifest_path.write_text(json.dumps(manifest))
+        install.install(self.game)
+        state = json.loads((self.game/install.STATE).read_text())
+        copy = (self.game/state['backup']).parent/'alternatives'/digest/install.ALT
+        self.assertEqual(copy.read_bytes(), previous)
+        self.assertNotEqual((self.game/install.ALT).read_bytes(), previous)
+
+    def test_unknown_pack_with_state_is_preserved(self):
+        install.install(self.game)
+        (self.game/'Rotland.pck').write_bytes(self.original)
+        (self.game/install.ALT).write_bytes(b'another mod')
+        with self.assertRaises(ValueError):
+            install.install(self.game)
+        self.assertEqual((self.game/install.ALT).read_bytes(), b'another mod')
+        self.assertEqual((self.game/'Rotland.pck').read_bytes(), self.original)
+
     def test_unknown_resource_is_untouched(self):
         tiny_pack(self.game/'Rotland.pck', {**self.base, 'data/text.txt': b'upstream update'})
         before = (self.game/'Rotland.pck').read_bytes()

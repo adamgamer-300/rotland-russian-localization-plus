@@ -1,6 +1,6 @@
 {
   "name": "Русский перевод Rotland",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "game_version": "0.31.2a",
   "steam_app_id": 5534180,
   "steam_build_id": 27173672,
@@ -351,5 +351,8 @@
         "sha256": "143ecadffed9f59b59b1f3b81dee07a42c8f4d2fc08f7279933e190192ed05df"
       }
     ]
-  }
+  },
+  "previous_alternative_sha256": [
+    "0dff8bde12365061516d4513ada43b1e0b9ad1c48a1dd44245c8a5ea236f4cd2"
+  ]
 }

@@ -164,8 +164,7 @@ def install(game, restore=False, verify=False):
             raise ValueError('Резервная копия отсутствует или повреждена.')
     else:
         original = target
-    if alt.exists() and (not state or sha(alt) != state.get('alternative_sha256')):
-        raise ValueError('Найден чужой альтернативный пакет. Сначала удалите его штатным способом.')
+    existing_alt = sha(alt) if alt.exists() else None
     manifest = json.loads((HERE/'manifest.json').read_text(encoding='utf-8'))
     with tempfile.TemporaryDirectory(prefix='.altplus-', dir=game) as folder:
         stage = Path(folder)
@@ -173,6 +172,16 @@ def install(game, restore=False, verify=False):
             patched_resources(original, manifest['profiles'][profile], stage/profile)
         alternative = stage/ALT
         pck.build(original, stage/'alternative', alternative)
+        # Steam verifies its own files but leaves our extra pack behind.
+        # Accept an exact reconstruction or a known earlier release without
+        # requiring an installer record created by a different installation path.
+        recognized = {sha(alternative), manifest['reference_alternative_sha256']}
+        recognized.update(manifest.get('previous_alternative_sha256', []))
+        if state.get('alternative_sha256'):
+            recognized.add(state['alternative_sha256'])
+        if existing_alt is not None and existing_alt not in recognized:
+            raise ValueError('Найден неизвестный альтернативный пакет. Ничего не заменено. '
+                             'Сохраните его копию и удалите пакет средствами установившего его мода.')
         # Linux exports may differ in platform assets; bind selector to this locally built pack.
         boot = stage/'selector/content/mod_boot.gd'
         text = boot.read_text(encoding='utf-8')
@@ -186,6 +195,8 @@ def install(game, restore=False, verify=False):
             return 'Совместимость ресурсов и сборка обоих профилей проверены. Установка не выполнялась.'
         if sha(target) != current:
             raise ValueError('Steam изменил игру во время сборки. Установка отменена.')
+        if (sha(alt) if alt.exists() else None) != existing_alt:
+            raise ValueError('Альтернативный пакет изменился во время сборки. Установка отменена.')
         original_hash = sha(original)
         backup = game/'.rotland-altplus-backup'/original_hash/'Rotland.pck'
         backup.parent.mkdir(parents=True, exist_ok=True)
@@ -193,6 +204,13 @@ def install(game, restore=False, verify=False):
             shutil.copy2(original, backup)
         if sha(backup) != original_hash:
             raise ValueError('Ошибка проверки резервной копии.')
+        if existing_alt is not None and existing_alt != sha(alternative):
+            prior = backup.parent/'alternatives'/existing_alt/ALT
+            prior.parent.mkdir(parents=True, exist_ok=True)
+            if not prior.exists():
+                shutil.copy2(alt, prior)
+            if sha(prior) != existing_alt:
+                raise ValueError('Ошибка проверки копии предыдущего перевода.')
         new_state = dict(version=manifest['version'], original_sha256=original_hash,
                          selector_sha256=sha(selector), alternative_sha256=sha(alternative),
                          backup=backup.relative_to(game).as_posix())
